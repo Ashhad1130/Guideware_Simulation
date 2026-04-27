@@ -1,0 +1,37 @@
+[project]
+name = "guidewire-simulation"
+version = "0.1.0"
+description = "Position-based Cosserat rod guidewire simulation with random vessel generation and a PyTorch training pipeline."
+readme = "README.md"
+authors = [{ name = "Jatin" }]
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "torch>=2.0",
+    "matplotlib>=3.7",
+    "tqdm>=4.65",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+guidewire-generate = "scripts.generate_dataset:main"
+guidewire-train = "scripts.train:main"
+guidewire-visualize = "scripts.visualize_run:main"
+
+[tool.poetry]
+packages = [
+    { include = "guidewire_sim" },
+    { include = "ml" },
+    { include = "scripts" },
+]
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=7.0"
+
+[build-system]
+requires = ["poetry-core>=2.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

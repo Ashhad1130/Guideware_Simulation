@@ -1,0 +1,43 @@
+simulation:
+  num_spheres: 20
+  rod_element_length: 10.0
+  sphere_radius: 5.0
+  material_density: 7860.0
+  material_radius: 0.001
+  time_step: 0.016
+  constraint_solver_steps: 10
+  stretch_stiffness: 0.2
+  bend_stiffness: 0.2
+  collision_stiffness: 0.25
+  collision_margin: 0.1
+  velocity_damping: 0.95
+  solve_stretch: true
+  solve_bend_twist: true
+  solve_collision: true
+  bilateral_order: true
+  gravity: [0.0, 0.0, 0.0]
+
+vessel:
+  num_control_points: 12
+  segment_length: 30.0
+  min_radius: 8.0
+  max_radius: 15.0
+  curvature_scale: 0.3
+  seed: null
+
+dataset:
+  num_vessels: 50
+  steps_per_vessel: 200
+  warmup_steps: 10
+  push_force: [0.0, 0.0, 40.0]
+  output_file: data/guidewire_dataset.jsonl
+
+training:
+  batch_size: 64
+  epochs: 30
+  learning_rate: 1.0e-3
+  hidden_dim: 256
+  num_layers: 4
+  val_split: 0.1
+  device: cpu
+  checkpoint: outputs/model.pt
